@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarayu Physio &amp; Chiropractic - Book Appointment</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--dark:#06324a;--blue:#0a6c8f;--teal:#14b8a6;--soft:#eef8f9}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--soft);color:var(--dark);line-height:1.55;padding-bottom:80px}
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+  header{background:linear-gradient(150deg,var(--dark),var(--blue) 55%,var(--teal));color:#fff;text-align:center;padding:34px 0 46px;border-radius:0 0 34px 34px}
+  .logo{width:84px;height:84px;margin:0 auto 14px}
+  h1{margin:0;font-size:2rem;line-height:1.2}
+  .sub{margin:2px 0 0;font-weight:600;color:#c9fff6}
+  .tag{margin:18px 0 22px;font-size:1.1rem}
+  .btn{display:inline-block;padding:13px 28px;border-radius:50px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none}
+  h2{font-size:1.25rem;text-align:center;margin:30px 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .service{background:#fff;border-radius:16px;padding:18px 10px;text-align:center;font-weight:600;font-size:.92rem;box-shadow:0 6px 18px #06324a12}
+  .service span{display:block;font-size:1.9rem;margin-bottom:6px}
+  .card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 12px 32px #06324a1f}
+  label{display:block;margin:14px 0 5px;font-weight:600;font-size:.9rem}
+  input,select{width:100%;padding:13px;font:inherit;border:1.5px solid #cde3e8;border-radius:12px;background:#f9fdfd;color:inherit}
+  input:focus,select:focus{outline:3px solid #14b8a644;border-color:var(--teal)}
+  button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:50px;background:#128c4a;color:#fff;font:700 1.05rem Poppins,sans-serif;cursor:pointer}
+  footer{text-align:center;font-size:.85rem;color:#55707c;padding:26px 0 10px}
+  .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 -4px 18px #0002}
+  .bar a{flex:1;text-align:center;padding:12px;border-radius:50px;font-weight:700;text-decoration:none;color:#fff;background:var(--blue)}
+  .bar a+a{background:#128c4a}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 84 84" aria-hidden="true">
+      <circle cx="42" cy="42" r="42" fill="#fff"/>
+      <g fill="#0a6c8f">
+        <rect x="31" y="16" width="22" height="9" rx="4.5"/>
+        <rect x="34" y="28" width="22" height="9" rx="4.5"/>
+        <rect x="31" y="40" width="22" height="9" rx="4.5"/>
+        <rect x="28" y="52" width="22" height="9" rx="4.5"/>
+        <rect x="31" y="64" width="22" height="7" rx="3.5"/>
+      </g>
+    </svg>
+    <h1>Sarayu</h1>
+    <p class="sub">Physio &amp; Chiropractic Clinic</p>
+    <p class="tag">Move better. Live better.</p>
+    <a class="btn" href="#book">Book Appointment</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div class="service"><span>🦴</span>Chiropractic Care</div>
+    <div class="service"><span>🧍</span>Back Pain</div>
+    <div class="service"><span>💆</span>Neck &amp; Shoulder Pain</div>
+    <div class="service"><span>🦵</span>Knee Pain</div>
+    <div class="service"><span>🏃</span>Sports Injury</div>
+    <div class="service"><span>🪑</span>Posture Correction</div>
+  </div>
+
+  <h2 id="book">Book Your Visit</h2>
+  <form class="card" id="f">
+    <label for="name">Name</label>
+    <input id="name" autocomplete="name" required>
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" title="10 digit mobile number" required>
+    <label for="date">Preferred Date</label>
+    <input id="date" type="date" required>
+    <label for="time">Preferred Time</label>
+    <select id="time" required>
+      <option value="">Select</option>
+      <option>10 AM - 12 PM</option>
+      <option>12 PM - 2 PM</option>
+      <option>4 PM - 6 PM</option>
+      <option>6 PM - 8 PM</option>
+    </select>
+    <label for="type">Visit Type</label>
+    <select id="type">
+      <option>New</option>
+      <option>Follow-up</option>
+    </select>
+    <button type="submit">Book on WhatsApp</button>
+  </form>
+  <footer>Sarayu Physio &amp; Chiropractic Clinic</footer>
+</main>
+
+<nav class="bar">
+  <a href="tel:+918501076572">📞 Call</a>
+  <a href="https://wa.me/918501076572">💬 WhatsApp</a>
+</nav>
+
+<script>
+  const CLINIC_WHATSAPP = "918501076572";
+
+  const $ = id => document.getElementById(id);
+  const now = new Date();
+  $("date").min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  $("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = [
+      "Appointment Request",
+      "Name: " + $("name").value,
+      "Phone: " + $("phone").value,
+      "Date: " + $("date").value,
+      "Time: " + $("time").value,
+      "Visit: " + $("type").value
+    ].join("\n");
+    location.href = "https://wa.me/" + CLINIC_WHATSAPP + "?text=" + encodeURIComponent(msg);
+  });
+</script>
+</body>
+</html>
